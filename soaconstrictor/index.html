@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOA Constrictor – de slang die je waarschuwt</title>
+<meta name="description" content="Nederlands leed, verslangd. Memes, de dagelijkse Constrictor-Index, een meme-generator en de quiz Soa of SOA?">
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1f14;--card:#16301f;--card2:#1d3d28;--green:#5be26e;--lime:#c6ff4d;--orange:#ff8a1f;--red:#ff4d4d;--text:#eaf7ec;--mute:#9cc4a5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.5}
+h1,h2,h3{font-family:Bangers,Impact,sans-serif;letter-spacing:.04em;font-weight:400;margin:0}
+a{color:var(--lime)}
+nav{position:sticky;top:0;z-index:10;background:#0e1f14ee;backdrop-filter:blur(8px);border-bottom:1px solid #ffffff14;display:flex;gap:6px;align-items:center;padding:10px 16px;overflow-x:auto;white-space:nowrap}
+nav b{font-family:Bangers;font-size:22px;letter-spacing:.05em;margin-right:auto;color:var(--lime)}
+nav a{text-decoration:none;color:var(--text);padding:6px 12px;border-radius:99px;font-size:14px;font-weight:600}
+nav a:hover{background:var(--card2)}
+section{max-width:1000px;margin:0 auto;padding:56px 18px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center;padding-top:40px}
+.hero h1{font-size:clamp(48px,9vw,96px);line-height:.95;color:var(--lime)}
+.hero h1 span{color:var(--orange)}
+.hero p{font-size:19px;color:var(--mute);max-width:34ch}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tag{background:var(--card);border:1px solid #ffffff1a;border-radius:99px;padding:4px 12px;font-size:13px;color:var(--mute)}
+.btn{display:inline-block;background:var(--lime);color:#0e1f14;border:0;border-radius:12px;padding:12px 20px;font:800 16px Inter;cursor:pointer;text-decoration:none;margin-top:18px}
+.btn:hover{filter:brightness(1.08)}
+.btn.alt{background:var(--card2);color:var(--text)}
+h2{font-size:clamp(34px,6vw,52px);color:var(--lime);margin-bottom:6px}
+.sub{color:var(--mute);margin:0 0 24px}
+.card{background:var(--card);border:1px solid #ffffff14;border-radius:18px;padding:22px}
+/* index */
+.idx{display:grid;grid-template-columns:240px 1fr;gap:22px;align-items:center}
+.gauge{position:relative;width:220px;height:220px;margin:auto}
+.gauge svg{width:100%;height:100%}
+.gauge .n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.gauge .n b{font:400 64px Bangers;line-height:1}
+.gauge .n small{color:var(--mute)}
+.lvl{font:400 34px Bangers;letter-spacing:.04em}
+.why{margin:10px 0 0;padding-left:18px;color:var(--mute)}
+/* memes */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.meme{background:var(--card);border:1px solid #ffffff14;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.meme .pic{background:linear-gradient(135deg,var(--c1),var(--c2));padding:16px;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:230px;justify-content:center;text-align:center}
+.meme .pic svg{width:90px;height:90px}
+.meme .t{font:400 24px/1.05 Bangers;letter-spacing:.03em;color:#fff;text-shadow:2px 2px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000}
+.meme footer{padding:10px 14px;font-size:12px;color:var(--mute);display:flex;justify-content:space-between;align-items:center}
+.meme button{background:none;border:1px solid #ffffff33;color:var(--text);border-radius:8px;padding:3px 9px;cursor:pointer;font-size:12px}
+/* generator */
+.gen{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.gen label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+.gen input[type=text]{width:100%;background:#0e1f14;color:var(--text);border:1px solid #ffffff2a;border-radius:10px;padding:10px 12px;font:600 16px Inter}
+.sw{display:flex;gap:8px}
+.sw button{width:38px;height:38px;border-radius:10px;border:2px solid transparent;cursor:pointer}
+.sw button.on{border-color:#fff}
+canvas{width:100%;height:auto;border-radius:14px;background:#000;display:block}
+/* quiz */
+.q{font:400 30px/1.15 Bangers;letter-spacing:.03em;margin:12px 0 18px;min-height:70px}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.opts button{background:var(--card2);color:var(--text);border:2px solid transparent;border-radius:12px;padding:14px;font:800 17px Inter;cursor:pointer}
+.opts button:hover{border-color:var(--lime)}
+.opts button.ok{background:#1f7a33;border-color:var(--green)}
+.opts button.bad{background:#7a1f1f;border-color:var(--red)}
+.fb{min-height:48px;margin-top:14px;color:var(--mute)}
+.bar{height:8px;background:#0e1f14;border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime);width:0;transition:width .3s}
+/* ministerie */
+.psa{background:#fff;color:#111;border-radius:6px;border-top:10px solid #154273;padding:20px 24px}
+.psa small{font-weight:800;letter-spacing:.12em;color:#154273;text-transform:uppercase;font-size:11px}
+.psa h3{font:800 24px Inter;color:#154273;margin:6px 0}
+.psa p{margin:0;font-size:15px}
+.psa .st{display:inline-block;margin-top:10px;font-size:11px;color:#555;border:1px dashed #999;padding:2px 8px;border-radius:4px}
+.psaw{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+footer.site{max-width:1000px;margin:0 auto;padding:30px 18px 60px;color:var(--mute);font-size:13px;border-top:1px solid #ffffff14}
+/* wegwijzer */
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.path h3{font:400 28px Bangers;color:var(--orange);margin-bottom:4px}
+.path p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.path ul{list-style:none;padding:0;margin:0}
+.path li{border-top:1px solid #ffffff14;padding:9px 0}
+.path li a{font-weight:800;text-decoration:none}
+.path li a:after{content:" \2197"}
+.path li span{display:block;font-size:13px;color:var(--mute)}
+.note{margin-top:14px;font-size:14px;color:var(--mute);background:var(--card);border-left:4px solid var(--orange);padding:12px 16px;border-radius:8px}
+@media(max-width:760px){.hero,.idx,.gen{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.hero svg{max-width:260px;margin:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <b>SOA CONSTRICTOR</b>
+  <a href="#index">Index</a><a href="#memes">Memes</a><a href="#generator">Generator</a><a href="#quiz">Soa of SOA?</a><a href="#wegwijzer">Echt weten</a><a href="#ministerie">Ministerie</a>
+</nav>
+
+<!-- SNAKE SYMBOL -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="snake" viewBox="0 0 400 400">
+      <path d="M70 340 C300 350 350 245 205 235 C60 225 75 125 215 122" fill="none" stroke="#2f9e3f" stroke-width="56" stroke-linecap="round"/>
+      <path d="M70 340 C300 350 350 245 205 235 C60 225 75 125 215 122" fill="none" stroke="#1d6b2a" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 30"/>
+      <ellipse cx="262" cy="108" rx="54" ry="40" fill="#3fb34f"/>
+      <path d="M312 110 l40 -8 M312 110 l40 14" stroke="#ff3b3b" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="262" cy="90" r="15" fill="#fff"/><circle cx="268" cy="90" r="7" fill="#111"/>
+      <circle cx="262" cy="90" r="19" fill="none" stroke="#e8c13d" stroke-width="4"/>
+      <path d="M281 100 l12 46" stroke="#e8c13d" stroke-width="2"/>
+      <circle cx="298" cy="112" r="3" fill="#145a21"/>
+      <path d="M232 133 l-14 16 l20 -4z" fill="#154273"/>
+    </symbol>
+  </defs>
+</svg>
+
+<section class="hero">
+  <div>
+    <div class="tag" style="display:inline-block;margin-bottom:12px">🇳🇱 Nederlands leed, verslangd</div>
+    <h1>SOA <span>CONSTRICTOR</span></h1>
+    <p>De slang die je waarschuwt. Voor de maandag, de trein, de verjaardagskring en elke architect die “het is complex” zegt.</p>
+    <div class="tags"><span class="tag">soa</span><span class="tag">SOA</span><span class="tag">boa</span><span class="tag">drie woorden, één slang</span></div>
+    <a class="btn" href="#index">Check de Constrictor-Index</a>
+    <a class="btn alt" href="#generator">Maak een meme</a>
+  </div>
+  <svg viewBox="0 0 400 400" aria-label="De Constrictor"><use href="#snake"/></svg>
+</section>
+
+<section id="index">
+  <h2>De Constrictor-Index</h2>
+  <p class="sub">Hoe hard wurgt Nederland vandaag? Dagelijks bijgewerkt, wetenschappelijk volstrekt onverantwoord.</p>
+  <div class="card idx">
+    <div class="gauge">
+      <svg viewBox="0 0 220 220">
+        <circle cx="110" cy="110" r="92" fill="none" stroke="#0e1f14" stroke-width="22"/>
+        <circle id="arc" cx="110" cy="110" r="92" fill="none" stroke="#5be26e" stroke-width="22" stroke-linecap="round" stroke-dasharray="0 600" transform="rotate(-90 110 110)"/>
+      </svg>
+      <div class="n"><b id="score">0</b><small>van 100</small></div>
+    </div>
+    <div>
+      <div class="lvl" id="lvl"></div>
+      <div id="quote" style="font-size:18px"></div>
+      <ul class="why" id="why"></ul>
+      <button class="btn alt" id="copyIdx">Kopieer score</button>
+    </div>
+  </div>
+</section>
+
+<section id="memes">
+  <h2>Verse memes</h2>
+  <p class="sub">Elke week nieuwe. Klik op kopieer en deel ze waar je wilt.</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="generator">
+  <h2>Meme-generator</h2>
+  <p class="sub">Zet je eigen leed op de slang. Elke meme krijgt een klein watermerk, zodat de slang zich verspreidt.</p>
+  <div class="card gen">
+    <div>
+      <label>Tekst boven</label><input type="text" id="top" value="NS ZEGT: 5 MINUUTEN VERTRAGING">
+      <label>Tekst onder</label><input type="text" id="bot" value="DE SLANG KNIJPT HARDER">
+      <label>Achtergrond</label>
+      <div class="sw" id="sw"></div>
+      <button class="btn" id="dl">Download PNG</button>
+      <div class="sub" id="dlnote" style="margin-top:10px;font-size:13px"></div>
+    </div>
+    <div><canvas id="cv" width="1000" height="1000"></canvas></div>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>Soa of SOA?</h2>
+  <p class="sub">Is dit een aandoening of een architectuurpatroon? Of allebei?</p>
+  <div class="card">
+    <div class="bar"><i id="qbar"></i></div>
+    <div class="q" id="qtext"></div>
+    <div class="opts" id="qopts"></div>
+    <div class="fb" id="qfb"></div>
+    <button class="btn alt" id="qnext" style="display:none">Volgende</button>
+  </div>
+</section>
+
+<section id="wegwijzer">
+  <h2>Echt weten? Ga hierheen</h2>
+  <p class="sub">De slang is grappig, maar bij echte vragen stuurt hij je naar mensen die het wél weten. Drie woorden, drie soorten antwoorden.</p>
+  <div class="paths">
+    <div class="card path">
+      <h3>Soa: gezondheid</h3>
+      <p>Soa’s komen vaak voor, geven niet altijd klachten en zijn meestal goed te behandelen. Condooms beschermen tegen veel soa’s en testen geeft zekerheid. Twijfel je na een risico, bij een nieuwe partner of bij klachten? Laat je testen.</p>
+      <ul>
+        <li><a href="https://www.sense.info" target="_blank" rel="noopener">Sense.info</a><span>Betrouwbare informatie over seks en soa’s, ook voor jongeren</span></li>
+        <li><a href="https://www.soaaids.nl" target="_blank" rel="noopener">Soa Aids Nederland</a><span>Kennis, voorlichting en wegwijs in testen</span></li>
+        <li><a href="https://www.ggd.nl" target="_blank" rel="noopener">GGD</a><span>Je regionale GGD heeft een spreekuur seksuele gezondheid</span></li>
+        <li><a href="https://www.thuisarts.nl" target="_blank" rel="noopener">Thuisarts.nl</a><span>Medische uitleg van huisartsen, zoek op “soa”</span></li>
+        <li><a href="https://www.rivm.nl" target="_blank" rel="noopener">RIVM</a><span>Landelijke cijfers en richtlijnen</span></li>
+        <li><a href="https://www.rutgers.nl" target="_blank" rel="noopener">Rutgers</a><span>Kenniscentrum seksualiteit</span></li>
+      </ul>
+    </div>
+    <div class="card path">
+      <h3>SOA: architectuur</h3>
+      <p>Service-Oriented Architecture: software opdelen in losse services die met elkaar praten. Het is ouder dan microservices en eindigt vaak in een Enterprise Service Bus en een lange vergadering.</p>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Service-oriented_architecture" target="_blank" rel="noopener">Wikipedia: SOA</a><span>Het overzicht, inclusief kritiek</span></li>
+        <li><a href="https://martinfowler.com/articles/microservices.html" target="_blank" rel="noopener">Martin Fowler: Microservices</a><span>De klassieke uitleg van het opvolgende idee</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/SOAP" target="_blank" rel="noopener">SOAP</a><span>Het protocol, dus niet het product voor in de douche</span></li>
+      </ul>
+    </div>
+    <div class="card path">
+      <h3>Boa: de slang zelf</h3>
+      <p>De echte boa constrictor wurgt geen Nederland. Hij wurgt prooien en komt voor in Midden- en Zuid-Amerika. In Nederland is hij een gewild huisdier, dus informeer je goed voordat je er een neemt.</p>
+      <ul>
+        <li><a href="https://nl.wikipedia.org/wiki/Boa_constrictor" target="_blank" rel="noopener">Wikipedia: Boa constrictor</a><span>Wie hij is en waar hij woont</span></li>
+        <li><a href="https://www.dierenbescherming.nl" target="_blank" rel="noopener">Dierenbescherming</a><span>Wat komt kijken bij een exotisch huisdier</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Let op:</b> deze site is humor en geen medisch advies. Heb je klachten, zorgen of ben je een risico gelopen? Bel je huisarts of de GGD en laat je testen. Er is niets om je voor te schamen.</div>
+</section>
+
+<section id="ministerie">
+  <h2>Ministerie van Constrictie</h2>
+  <p class="sub">Voorlichting zoals de slang die geeft. Het is satire, geen echt ministerie.</p>
+  <div class="psaw">
+    <div class="psa"><small>Publieksvoorlichting</small><h3>Let op: het is maandag</h3><p>Het Ministerie adviseert u om de week niet aan te zetten voor 10:00. Koffie is toegestaan.</p><span class="st">SATIRE</span></div>
+    <div class="psa"><small>Waarschuwing</small><h3>Reply-all kan schadelijk zijn</h3><p>Bij gebruik van “Allen beantwoorden” in een mailketen van 400 personen raadpleegt u eerst uw geweten.</p><span class="st">SATIRE</span></div>
+    <div class="psa"><small>Preventie</small><h3>Test voordat u deployt</h3><p>Veilig releasen begint met een test. Dit geldt voor software. Voor al het andere: praat erover en laat u testen, bijvoorbeeld via <a href="#wegwijzer" style="color:#154273">onze wegwijzer</a>.</p><span class="st">SATIRE (DIT ADVIES IS SERIEUS)</span></div>
+  </div>
+</section>
+
+<footer class="site">
+  © soaconstrictor.nl · Alle memes mikken op systemen, instanties en situaties, nooit op mensen met een aandoening. De Constrictor-Index is een grap en geen meetinstrument. Het Ministerie van Constrictie bestaat niet.
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const snakeSvg=(w)=>`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${w}" viewBox="0 0 400 400"><path d="M70 340 C300 350 350 245 205 235 C60 225 75 125 215 122" fill="none" stroke="#2f9e3f" stroke-width="56" stroke-linecap="round"/><path d="M70 340 C300 350 350 245 205 235 C60 225 75 125 215 122" fill="none" stroke="#1d6b2a" stroke-width="10" stroke-linecap="round" stroke-dasharray="1 30"/><ellipse cx="262" cy="108" rx="54" ry="40" fill="#3fb34f"/><path d="M312 110 l40 -8 M312 110 l40 14" stroke="#ff3b3b" stroke-width="5" stroke-linecap="round"/><circle cx="262" cy="90" r="15" fill="#fff"/><circle cx="268" cy="90" r="7" fill="#111"/><circle cx="262" cy="90" r="19" fill="none" stroke="#e8c13d" stroke-width="4"/><path d="M281 100 l12 46" stroke="#e8c13d" stroke-width="2"/><circle cx="298" cy="112" r="3" fill="#145a21"/><path d="M232 133 l-14 16 l20 -4z" fill="#154273"/></svg>`;
+
+/* ---------- Constrictor-Index (deterministisch per dag) ---------- */
+function seeded(n){let t=n+0x6D2B79F5;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}
+(function(){
+  const d=new Date(), key=d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate();
+  const wd=d.getDay(), m=d.getMonth();
+  const wdBase=[35,70,52,50,48,30,25][wd];
+  const monthAdj=[8,4,0,-3,-6,-8,-10,-6,0,6,12,14][m];
+  const rnd=Math.round((seeded(key)-.5)*36);
+  const score=Math.max(3,Math.min(99,wdBase+monthAdj+rnd));
+  const dagen=['zondag','maandag','dinsdag','woensdag','donderdag','vrijdag','zaterdag'];
+  const maanden=['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
+  const lv=[[20,'Slap koord','De slang slaapt. Geniet ervan.','#5be26e'],[40,'Losjes gekruld','Een lichte knijp. Draaglijk.','#c6ff4d'],[60,'Strakke knoop','Merkbaar. Je zucht vaker dan normaal.','#ffd54d'],[80,'Wurggreep','Het gaat knellen. Haal koffie.','#ff8a1f'],[101,'CODE BOA','Ga niet naar kantoor. Ga niet naar het station. Ga niet.','#ff4d4d']];
+  const L=lv.find(x=>score<x[0]);
+  $('#score').textContent=score; $('#score').style.color=L[3];
+  $('#lvl').textContent=L[1]; $('#lvl').style.color=L[3];
+  $('#quote').textContent=L[2];
+  const arc=$('#arc'),circ=2*Math.PI*92; arc.setAttribute('stroke',L[3]);
+  arc.setAttribute('stroke-dasharray',`${circ*score/100*0.999} 600`);
+  const why=[`Het is ${dagen[wd]}: basiswurging ${wdBase}`,`Maand ${maanden[m]}: ${monthAdj>=0?'+':''}${monthAdj}`,`Slangenwillekeur van vandaag: ${rnd>=0?'+':''}${rnd}`];
+  $('#why').innerHTML=why.map(x=>`<li>${x}</li>`).join('');
+  $('#copyIdx').onclick=e=>{const t=`De Constrictor-Index van vandaag: ${score}/100 (${L[1]}). soaconstrictor.nl`;try{navigator.clipboard.writeText(t);e.target.textContent='Gekopieerd!'}catch(_){e.target.textContent=t}};
+})();
+
+/* ---------- Memes ---------- */
+const memes=[
+ ['Maandagochtend 08:59','De slang is al wakker','#1d6b2a','#0e3d18'],
+ ['“Even snel een vergadering”','47 minuten later','#7a3a0a','#3d1c05'],
+ ['NS: 5 minuten vertraging','Hij zegt het er niet bij: per halte','#154273','#0a2240'],
+ ['Verjaardagskring','“En, waar werk je eigenlijk?”','#5a2a6a','#2a1230'],
+ ['Marktplaats: “Is deze nog beschikbaar?”','“Ja, anders had ik hem niet geplaatst”','#7a6a0a','#3a3305'],
+ ['Buienradar zegt droog','Je staat al nat','#145a6a','#082a33'],
+ ['Architect: “Het is complex”','Het is een formulier met twee velden','#2f4f2f','#142214'],
+ ['Reply-all, 400 ontvangers','“Haal me van deze lijst”','#6a1a1a','#330a0a'],
+ ['Ik: ik ga vroeg slapen','Ik, om 02:14: nog één aflevering','#1a2a6a','#0a1233'],
+ ['De Nederlandse zomer','“Mooi weer voor de tijd van het jaar”','#6a4a0a','#33240a'],
+ ['“Doe maar gewoon”','De slang doet niet gewoon','#2a5a3a','#0f2418'],
+ ['Fietsen in de regen','Tegenwind uit alle vier de richtingen','#3a3a4a','#17171f']
+];
+$('#grid').innerHTML=memes.map((m,i)=>`<div class="meme"><div class="pic" style="--c1:${m[2]};--c2:${m[3]}"><div class="t">${m[0]}</div>${snakeSvg(90)}<div class="t">${m[1]}</div></div><footer><span>#${String(i+1).padStart(2,'0')}</span><button data-i="${i}">Kopieer tekst</button></footer></div>`).join('');
+$('#grid').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=memes[+b.dataset.i];const t=`${m[0]} / ${m[1]} — soaconstrictor.nl`;try{navigator.clipboard.writeText(t);b.textContent='Gekopieerd!'}catch(_){b.textContent='Selecteer zelf'}setTimeout(()=>b.textContent='Kopieer tekst',1500)});
+
+/* ---------- Generator ---------- */
+const bgs=[['#2f9e3f','#0e3d18'],['#6b7380','#2b2f36'],['#ff8a1f','#8a2f00'],['#154273','#06142a']];
+let bgi=0;
+const img=new Image();
+img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(snakeSvg(600));
+function wrap(ctx,text,maxW){const w=text.split(' ');const lines=[];let l='';for(const x of w){const t=l?l+' '+x:x;if(ctx.measureText(t).width>maxW&&l){lines.push(l);l=x}else l=t}if(l)lines.push(l);return lines}
+function textBlock(ctx,text,y,fromTop){
+  ctx.font='84px Bangers, Impact, sans-serif';ctx.textAlign='center';ctx.lineJoin='round';
+  const lines=wrap(ctx,text.toUpperCase(),900),lh=88;
+  const startY=fromTop?y+lh:y-(lines.length-1)*lh;
+  lines.forEach((ln,i)=>{const yy=startY+i*lh;ctx.lineWidth=14;ctx.strokeStyle='#000';ctx.strokeText(ln,500,yy);ctx.fillStyle='#fff';ctx.fillText(ln,500,yy)});
+}
+function draw(){
+  const c=$('#cv'),ctx=c.getContext('2d');
+  const g=ctx.createLinearGradient(0,0,1000,1000);g.addColorStop(0,bgs[bgi][0]);g.addColorStop(1,bgs[bgi][1]);
+  ctx.fillStyle=g;ctx.fillRect(0,0,1000,1000);
+  if(img.complete)ctx.drawImage(img,200,250,600,600);
+  textBlock(ctx,$('#top').value,30,true);
+  textBlock(ctx,$('#bot').value,960,false);
+  ctx.font='28px Inter, sans-serif';ctx.textAlign='right';ctx.fillStyle='#ffffffcc';ctx.fillText('soaconstrictor.nl',985,985);
+}
+$('#sw').innerHTML=bgs.map((b,i)=>`<button data-i="${i}" class="${i?'':'on'}" style="background:linear-gradient(135deg,${b[0]},${b[1]})" aria-label="Achtergrond ${i+1}"></button>`).join('');
+$('#sw').onclick=e=>{const b=e.target.closest('button');if(!b)return;bgi=+b.dataset.i;[...$('#sw').children].forEach(x=>x.classList.toggle('on',x===b));draw()};
+$('#top').oninput=$('#bot').oninput=draw;
+img.onload=draw;
+(document.fonts?document.fonts.ready:Promise.resolve()).then(draw);
+$('#dl').onclick=()=>{
+  try{
+    $('#cv').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='soa-constrictor-meme.png';document.body.appendChild(a);a.click();a.remove();
+      $('#dlnote').textContent='Werkt downloaden niet? Houd het plaatje lang ingedrukt of klik er met rechts op en kies “Afbeelding opslaan”.'});
+  }catch(e){$('#dlnote').textContent='Klik met rechts op het plaatje om het op te slaan.'}
+};
+
+/* ---------- Quiz ---------- */
+const qs=[
+ ['Niemand weet precies hoe het binnenkwam, maar iedereen heeft het','Beide','Elke grote organisatie én elke festivalzomer.'],
+ ['Gebruikt WSDL','SOA','Web Services Description Language. Helaas geen verzonnen ziekte.'],
+ ['Een condoom helpt','Soa','Veilig vrijen werkt echt. Meer weten: sense.info.'],
+ ['Een SOAP-bericht','SOA','Niet iets voor onder de douche, wel XML.'],
+ ['Zodra het in je organisatie zit, krijg je het er nooit meer uit','Beide','Legacy en biologie hebben dit gemeen.'],
+ ['Een consultant verdient er goed aan','SOA','Dagtarief: nog meer dan jouw maandsalaris.'],
+ ['Preventie begint met even testen','Beide','Unit tests en een afspraak bij de GGD. Beide verstandig.'],
+ ['Een monoliet opknippen in losse services','SOA','Of een microservice-trauma. Hangt ervan af wie je het vraagt.'],
+ ['Praten erover blijft ongemakkelijk','Soa','Doe het toch. De slang oordeelt niet.'],
+ ['“Het is complex”, zegt de architect','SOA','Vertaling: er is geen documentatie.']
+];
+let qi=0,sc=0;
+function showQ(){
+  if(qi>=qs.length){$('#qtext').textContent=`Klaar! Je scoort ${sc}/${qs.length}.`;$('#qopts').innerHTML='';$('#qfb').textContent=sc>=8?'Je bent een echte Constrictor-kenner.':sc>=5?'Netjes. De slang knikt.':'De slang is teleurgesteld, maar niet boos.';$('#qnext').textContent='Opnieuw';$('#qnext').style.display='inline-block';qi=-1;$('#qbar').style.width='100%';return}
+  $('#qbar').style.width=(qi/qs.length*100)+'%';
+  $('#qtext').textContent=qs[qi][0];$('#qfb').textContent='';$('#qnext').style.display='none';
+  $('#qopts').innerHTML=['Soa','SOA','Beide'].map(o=>`<button>${o}</button>`).join('');
+}
+$('#qopts').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const a=qs[qi][1];[...$('#qopts').children].forEach(x=>{x.disabled=true;if(x.textContent===a)x.classList.add('ok')});
+  if(b.textContent===a){sc++;$('#qfb').textContent='Goed! '+qs[qi][2]}else{b.classList.add('bad');$('#qfb').textContent='Helaas, het was “'+a+'”. '+qs[qi][2]}
+  $('#qnext').textContent='Volgende';$('#qnext').style.display='inline-block';
+};
+$('#qnext').onclick=()=>{if(qi===-1){qi=0;sc=0}else qi++;showQ()};
+showQ();
+</script>
+</body>
+</html>
