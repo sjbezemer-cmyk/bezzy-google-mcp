@@ -73,6 +73,16 @@ canvas{width:100%;height:auto;border-radius:14px;background:#000;display:block}
 .psa .st{display:inline-block;margin-top:10px;font-size:11px;color:#555;border:1px dashed #999;padding:2px 8px;border-radius:4px}
 .psaw{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
 footer.site{max-width:1000px;margin:0 auto;padding:30px 18px 60px;color:var(--mute);font-size:13px;border-top:1px solid #ffffff14}
+/* wegwijzer */
+.paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.path h3{font:400 28px Bangers;color:var(--orange);margin-bottom:4px}
+.path p{margin:0 0 10px;color:var(--mute);font-size:15px}
+.path ul{list-style:none;padding:0;margin:0}
+.path li{border-top:1px solid #ffffff14;padding:9px 0}
+.path li a{font-weight:800;text-decoration:none}
+.path li a:after{content:" \2197"}
+.path li span{display:block;font-size:13px;color:var(--mute)}
+.note{margin-top:14px;font-size:14px;color:var(--mute);background:var(--card);border-left:4px solid var(--orange);padding:12px 16px;border-radius:8px}
 @media(max-width:760px){.hero,.idx,.gen{grid-template-columns:1fr}.opts{grid-template-columns:1fr}.hero svg{max-width:260px;margin:auto}}
 </style>
 </head>
@@ -80,7 +90,7 @@ footer.site{max-width:1000px;margin:0 auto;padding:30px 18px 60px;color:var(--mu
 
 <nav>
   <b>SOA CONSTRICTOR</b>
-  <a href="#index">Index</a><a href="#memes">Memes</a><a href="#generator">Generator</a><a href="#quiz">Soa of SOA?</a><a href="#ministerie">Ministerie</a>
+  <a href="#index">Index</a><a href="#memes">Memes</a><a href="#generator">Generator</a><a href="#quiz">Soa of SOA?</a><a href="#wegwijzer">Echt weten</a><a href="#ministerie">Ministerie</a>
 </nav>
 
 <!-- SNAKE SYMBOL -->
@@ -166,13 +176,50 @@ footer.site{max-width:1000px;margin:0 auto;padding:30px 18px 60px;color:var(--mu
   </div>
 </section>
 
+<section id="wegwijzer">
+  <h2>Echt weten? Ga hierheen</h2>
+  <p class="sub">De slang is grappig, maar bij echte vragen stuurt hij je naar mensen die het wél weten. Drie woorden, drie soorten antwoorden.</p>
+  <div class="paths">
+    <div class="card path">
+      <h3>Soa: gezondheid</h3>
+      <p>Soa’s komen vaak voor, geven niet altijd klachten en zijn meestal goed te behandelen. Condooms beschermen tegen veel soa’s en testen geeft zekerheid. Twijfel je na een risico, bij een nieuwe partner of bij klachten? Laat je testen.</p>
+      <ul>
+        <li><a href="https://www.sense.info" target="_blank" rel="noopener">Sense.info</a><span>Betrouwbare informatie over seks en soa’s, ook voor jongeren</span></li>
+        <li><a href="https://www.soaaids.nl" target="_blank" rel="noopener">Soa Aids Nederland</a><span>Kennis, voorlichting en wegwijs in testen</span></li>
+        <li><a href="https://www.ggd.nl" target="_blank" rel="noopener">GGD</a><span>Je regionale GGD heeft een spreekuur seksuele gezondheid</span></li>
+        <li><a href="https://www.thuisarts.nl" target="_blank" rel="noopener">Thuisarts.nl</a><span>Medische uitleg van huisartsen, zoek op “soa”</span></li>
+        <li><a href="https://www.rivm.nl" target="_blank" rel="noopener">RIVM</a><span>Landelijke cijfers en richtlijnen</span></li>
+        <li><a href="https://www.rutgers.nl" target="_blank" rel="noopener">Rutgers</a><span>Kenniscentrum seksualiteit</span></li>
+      </ul>
+    </div>
+    <div class="card path">
+      <h3>SOA: architectuur</h3>
+      <p>Service-Oriented Architecture: software opdelen in losse services die met elkaar praten. Het is ouder dan microservices en eindigt vaak in een Enterprise Service Bus en een lange vergadering.</p>
+      <ul>
+        <li><a href="https://en.wikipedia.org/wiki/Service-oriented_architecture" target="_blank" rel="noopener">Wikipedia: SOA</a><span>Het overzicht, inclusief kritiek</span></li>
+        <li><a href="https://martinfowler.com/articles/microservices.html" target="_blank" rel="noopener">Martin Fowler: Microservices</a><span>De klassieke uitleg van het opvolgende idee</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/SOAP" target="_blank" rel="noopener">SOAP</a><span>Het protocol, dus niet het product voor in de douche</span></li>
+      </ul>
+    </div>
+    <div class="card path">
+      <h3>Boa: de slang zelf</h3>
+      <p>De echte boa constrictor wurgt geen Nederland. Hij wurgt prooien en komt voor in Midden- en Zuid-Amerika. In Nederland is hij een gewild huisdier, dus informeer je goed voordat je er een neemt.</p>
+      <ul>
+        <li><a href="https://nl.wikipedia.org/wiki/Boa_constrictor" target="_blank" rel="noopener">Wikipedia: Boa constrictor</a><span>Wie hij is en waar hij woont</span></li>
+        <li><a href="https://www.dierenbescherming.nl" target="_blank" rel="noopener">Dierenbescherming</a><span>Wat komt kijken bij een exotisch huisdier</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="note"><b>Let op:</b> deze site is humor en geen medisch advies. Heb je klachten, zorgen of ben je een risico gelopen? Bel je huisarts of de GGD en laat je testen. Er is niets om je voor te schamen.</div>
+</section>
+
 <section id="ministerie">
   <h2>Ministerie van Constrictie</h2>
   <p class="sub">Voorlichting zoals de slang die geeft. Het is satire, geen echt ministerie.</p>
   <div class="psaw">
     <div class="psa"><small>Publieksvoorlichting</small><h3>Let op: het is maandag</h3><p>Het Ministerie adviseert u om de week niet aan te zetten voor 10:00. Koffie is toegestaan.</p><span class="st">SATIRE</span></div>
     <div class="psa"><small>Waarschuwing</small><h3>Reply-all kan schadelijk zijn</h3><p>Bij gebruik van “Allen beantwoorden” in een mailketen van 400 personen raadpleegt u eerst uw geweten.</p><span class="st">SATIRE</span></div>
-    <div class="psa"><small>Preventie</small><h3>Test voordat u deployt</h3><p>Veilig releasen begint met een test. Dit geldt voor software. Voor al het andere: praat erover en laat u testen, bijvoorbeeld via <a href="https://www.sense.info" style="color:#154273">sense.info</a>.</p><span class="st">SATIRE (DIT ADVIES IS SERIEUS)</span></div>
+    <div class="psa"><small>Preventie</small><h3>Test voordat u deployt</h3><p>Veilig releasen begint met een test. Dit geldt voor software. Voor al het andere: praat erover en laat u testen, bijvoorbeeld via <a href="#wegwijzer" style="color:#154273">onze wegwijzer</a>.</p><span class="st">SATIRE (DIT ADVIES IS SERIEUS)</span></div>
   </div>
 </section>
 
