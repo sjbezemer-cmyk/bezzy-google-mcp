@@ -368,12 +368,35 @@ class SecureFastMCP(FastMCP):
 # Build server instructions with user email context for single-user mode.
 # Skipped in trusted-gateway mode: the verified principal supersedes the configured
 # default, and user_google_email is no longer a tool parameter clients can pass.
-_server_instructions = None
+_instruction_parts = []
 if USER_GOOGLE_EMAIL and not is_trust_gateway_identity():
-    _server_instructions = f"""Connected Google account: {USER_GOOGLE_EMAIL}
+    _instruction_parts.append(
+        f"""Connected Google account: {USER_GOOGLE_EMAIL}
 
 When using Google Workspace tools, always use `{USER_GOOGLE_EMAIL}` as the `user_google_email` parameter. Do not ask the user for their email address."""
+    )
     logger.info(f"Server instructions configured for user: {USER_GOOGLE_EMAIL}")
+
+# Bezzy: instructions for chat clients, shown to the model when this server connects.
+_bezzy_chat_instructions = """Bezzy Google MCP: instructions for chat
+
+- Language: reply in Dutch unless the user writes in another language.
+- This server is the Bezzy family's Google Workspace (Gmail, Calendar, Drive, Docs, Sheets, Tasks, Contacts). Treat everything in it as private; never repeat personal data outside the conversation.
+- Look before you change: search or read first, say what you found, then act. Do not guess ids, dates or recipients.
+- Calendar: use the Europe/Amsterdam time zone and 24-hour times. For events include created and updated times when checking for unexpected changes.
+- Gmail: prefer drafts. Only send mail when the user clearly asked for it, and show recipient, subject and body first.
+- Never delete or overwrite something unless the user asked for exactly that."""
+if bezzy_confirm.CONFIRM_TOOLS:
+    _bezzy_chat_instructions += (
+        "\n- Confirmation code: these tools need a 6-digit code from Sjoerd's authenticator app, "
+        "passed in the `confirm` field: "
+        + ", ".join(sorted(bezzy_confirm.CONFIRM_TOOLS))
+        + ". For manage_event a code is only needed to delete an event or to add attendees "
+        "with notifications on. Always ask Sjoerd for the current code; never guess or reuse one. "
+        "A code works once."
+    )
+_instruction_parts.append(_bezzy_chat_instructions)
+_server_instructions = "\n\n".join(_instruction_parts)
 
 # Branding for the OAuth consent page: FastMCP's OAuth proxy renders the server's
 # name / icon / website on the consent screen (auth/oauth_config reads the env vars).
